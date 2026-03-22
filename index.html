@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renacer - Soberanía Biológica</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0A0A0A',
+                        renacerGold: '#C5A059',
+                        textLight: '#E5E5E5',
+                        textDark: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(197, 160, 89, 0.3)',
+                        'gold-glow-hover': '0 0 30px rgba(197, 160, 89, 0.5)',
+                        'pulse-glow': '0 0 40px rgba(197, 160, 89, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #E5E5E5;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        /* Micro-interactions */
+        .magnetic-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .magnetic-card:hover {
+            transform: translateY(-8px);
+            border-color: #C5A059;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+        }
+
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.4);
+            /* Green glow for Hotmart button */
+        }
+
+        .magnetic-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(30deg) translateY(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .magnetic-btn:hover::after {
+            transform: rotate(30deg) translateY(100%);
+        }
+
+        /* Pulse animation for primary CTA */
+        @keyframes customPulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            70% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        .animate-custom-pulse {
+            animation: customPulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+    <!-- App Container -->
+    <main id="app">
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 px-4">
+            <!-- Background Glow -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-renacerGold/5 rounded-full blur-[120px] -z-10">
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center z-10 w-full gs-reveal">
+                <!-- Pre-Headline -->
+                <div
+                    class="inline-block bg-red-950/40 border border-red-500/30 text-red-400 font-sans px-4 py-2 rounded-full text-sm sm:text-base font-semibold tracking-wide mb-8">
+                    <span class="inline-block w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                    <strong class="text-white">Si tienes más de 40 años y lidias con fatiga crónica, diabetes o
+                        hipertensión... te han estado mintiendo.</strong>
+                </div>
+
+                <!-- Headline -->
+                <h1
+                    class="font-display text-4xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-textLight mb-12 leading-tight">
+                    EL PROTOCOLO DE <span class="text-renacerGold">AUTOSANACIÓN</span><br class="hidden sm:block" /> DE
+                    6 PASOS
+                </h1>
+
+                <!-- VSL Container -->
+                <div
+                    class="relative w-full aspect-video bg-black gold-border rounded-xl shadow-gold-glow overflow-hidden mb-12 gs-reveal-delay-1">
+                    <!-- Embedded Wistia Video -->
+                    <script src="https://fast.wistia.com/embed/medias/y1z6py70gb.jsonp" async></script>
+                    <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+                    <div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;">
+                        <div class="wistia_responsive_wrapper"
+                            style="height:100%;left:0;position:absolute;top:0;width:100%;">
+                            <div class="wistia_embed wistia_async_y1z6py70gb seo=true videoFoam=true"
+                                style="height:100%;position:relative;width:100%">
+                                <div class="wistia_swatch"
+                                    style="height:100%;left:0;opacity:0;overflow:hidden;position:absolute;top:0;transition:opacity 200ms;width:100%;">
+                                    <img src="https://fast.wistia.com/embed/medias/y1z6py70gb/swatch"
+                                        style="filter:blur(5px);height:100%;object-fit:contain;width:100%;" alt=""
+                                        aria-hidden="true" onload="this.parentNode.style.opacity=1;" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Button (Appears under video/scroll) -->
+                <div class="gs-reveal-delay-2 opacity-0 opacity-cta">
+                    <a href="https://pay.hotmart.com/S104737116Y?checkoutMode=10"
+                        class=" magnetic-btn inline-flex items-center justify-center w-full sm:w-auto px-8 py-5
+                        bg-green-600 hover:bg-green-500 text-white font-display uppercase tracking-widest text-lg
+                        md:text-xl font-bold rounded-lg shadow-lg border border-green-400/50 animate-custom-pulse z-20">
+                        SÍ, QUIERO SANAR MI CUERPO POR SOLO $27
+                    </a>
+                    <p class="mt-4 text-xs text-zinc-500 font-sans flex items-center justify-center gap-2">
+                        <i data-lucide="lock" class="w-3 h-3"></i> Pagos seguros y cifrados por Hotmart
+                    </p>
+                </div>
+            </div>
+            <!-- Authority Section -->
+            <section id="authority" class="relative py-24 px-4 bg-zinc-950 border-t border-renacerGold/20">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Section Header -->
+                    <div class="text-center mb-16 gs-reveal">
+                        <span
+                            class="text-renacerGold font-sans tracking-widest uppercase text-sm font-semibold mb-2 block">Expediente
+                            Clasificado</span>
+                        <h2 class="font-display text-3xl md:text-5xl uppercase text-textLight">El Paciente <span
+                                class="text-white">Cero</span></h2>
+                        <div class="w-24 h-1 bg-renacerGold mx-auto mt-6 rounded-full opacity-50"></div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <!-- Text Content -->
+                        <div class="space-y-6 text-zinc-300 font-sans text-lg gs-reveal-left">
+                            <p>
+                                Me llamo <strong class="text-white">Zair Sepúlveda Serna</strong>, y serví en la
+                                Ex-Fuerza Aérea Colombiana. Allí aprendí que la supervivencia no es sobre motivación, es
+                                sobre <strong>Sistemas y Disciplina Táctica</strong>.
+                            </p>
+                            <p>
+                                Pero el enemigo más duro no estaba en el aire. Fue mi propia biología colapsando:
+                                <strong class="text-red-400">Diabetes e Hipertensión clínica.</strong> Estaba atado a un
+                                régimen de pastillas que solo ocultaban el síntoma, mientras mi cuerpo se deterioraba.
+                            </p>
+                            <div class="p-6 border-l-4 border-renacerGold bg-zinc-900/50 rounded-r-lg">
+                                <p class="italic text-textLight">"Con este mismo protocolo no solo revertí mis
+                                    enfermedades crónicas... logré salvar a mi padre y a mi tío de las garras del cáncer
+                                    implementando regeneración celular hiper-enfocada."</p>
+                            </div>
+                            <p>
+                                No hay magia. Hay <strong>Ciencia Forense del Cuerpo</strong>. Este es el mapa de escape
+                                de la industria médica tradicional.
+                            </p>
+                        </div>
+
+                        <!-- Visual Split (Pastillas vs Célula) -->
+                        <div
+                            class="relative h-[500px] rounded-xl overflow-hidden gold-border shadow-gold-glow group gs-reveal-right bg-zinc-900">
+                            <div class="absolute inset-0 flex">
+                                <!-- Before (Pastillero) -->
+                                <div
+                                    class="w-1/2 h-full flex flex-col items-center justify-center p-8 text-center border-r border-renacerGold/50 backdrop-blur-md transition-all duration-700 relative z-10 group-hover:bg-black/50 overflow-hidden">
+                                    <i data-lucide="pill"
+                                        class="w-16 h-16 text-zinc-500 mb-4 opacity-50 relative z-10"></i>
+                                    <span
+                                        class="font-display uppercase tracking-widest text-zinc-500 text-sm relative z-10">El
+                                        Sistema Viejo</span>
+                                </div>
+
+                                <!-- After (Célula Brillante) -->
+                                <div
+                                    class="w-1/2 h-full flex flex-col items-center justify-center p-8 text-center bg-black relative">
+                                    <div
+                                        class="w-full h-full absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-renacerGold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                                    </div>
+                                    <!-- Glowing Cell Effect -->
+                                    <div class="relative w-24 h-24 mb-4 z-10">
+                                        <div
+                                            class="absolute inset-0 bg-renacerGold rounded-full blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-700 animate-pulse">
+                                        </div>
+                                        <div
+                                            class="absolute inset-4 border-2 border-renacerGold rounded-full opacity-50 rotate-45 delay-75">
+                                        </div>
+                                        <div
+                                            class="absolute inset-2 border border-renacerGold/50 rounded-full animate-[spin_10s_linear_infinite]">
+                                        </div>
+                                        <i data-lucide="hexagon"
+                                            class="absolute inset-0 m-auto w-10 h-10 text-renacerGold"></i>
+                                    </div>
+                                    <span
+                                        class="font-display uppercase tracking-widest text-renacerGold text-sm z-10">Regeneración
+                                        Celular</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bonuses Section -->
+                <section id="bonuses" class="relative py-24 px-4 bg-black">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-16 gs-reveal">
+                            <span
+                                class="text-renacerGold font-sans tracking-widest uppercase text-sm font-semibold mb-2 block">Bonos
+                                Exclusivos</span>
+                            <h2 class="font-display text-3xl md:text-5xl uppercase text-textLight">El Arsenal de <span
+                                    class="text-renacerGold">Sanación</span></h2>
+                            <div class="w-24 h-1 bg-renacerGold mx-auto mt-6 rounded-full opacity-50"></div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <!-- Bonus 1 -->
+                            <div
+                                class="magnetic-card bg-zinc-950/80 gold-border rounded-xl p-8 relative overflow-hidden group gs-reveal-up-1 text-center">
+                                <div
+                                    class="absolute top-0 right-0 bg-renacerGold text-black font-display uppercase tracking-widest text-xs py-1 px-3 rounded-bl-lg font-bold z-10">
+                                    Gratis Hoy</div>
+                                <div
+                                    class="mx-auto w-full max-w-[200px] aspect-[4/5] mb-6 overflow-hidden rounded-lg gold-border shadow-gold-glow relative">
+                                    <img src="assets/adios_diabetes.jpg" alt="Adiós a la Diabetes"
+                                        class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <h3 class="font-display text-2xl uppercase text-white mb-2">Adiós a la Diabetes</h3>
+                                <p class="text-zinc-400 font-sans text-sm mb-6">El protocolo exacto para estabilizar los
+                                    picos de insulina sin eliminar el sabor de tus comidas.</p>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-zinc-500 line-through text-sm font-semibold">Valor $9.90</span>
+                                    <span
+                                        class="text-green-400 font-bold uppercase tracking-widest text-sm">Gratis</span>
+                                </div>
+                            </div>
+
+                            <!-- Bonus 2 -->
+                            <div
+                                class="magnetic-card bg-zinc-950/80 gold-border rounded-xl p-8 relative overflow-hidden group gs-reveal-up-2 text-center">
+                                <div
+                                    class="absolute top-0 right-0 bg-renacerGold text-black font-display uppercase tracking-widest text-xs py-1 px-3 rounded-bl-lg font-bold z-10">
+                                    Gratis Hoy</div>
+                                <div
+                                    class="mx-auto w-full max-w-[200px] aspect-[4/5] mb-6 overflow-hidden rounded-lg gold-border shadow-gold-glow relative">
+                                    <img src="assets/sanacion_metabolica.jpg" alt="Sanación Metabólica"
+                                        class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <h3 class="font-display text-2xl uppercase text-white mb-2">Sanación Metabólica</h3>
+                                <p class="text-zinc-400 font-sans text-sm mb-6">90 Recetas Keto estratégicas diseñadas
+                                    clínicamente para forzar a tu cuerpo a quemar grasa acumulada.</p>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-zinc-500 line-through text-sm font-semibold">Valor $11.90</span>
+                                    <span
+                                        class="text-green-400 font-bold uppercase tracking-widest text-sm">Gratis</span>
+                                </div>
+                            </div>
+
+                            <!-- Bonus 3 -->
+                            <div
+                                class="magnetic-card bg-zinc-950/80 gold-border rounded-xl p-8 relative overflow-hidden group gs-reveal-up-3 text-center">
+                                <div
+                                    class="absolute top-0 right-0 bg-renacerGold text-black font-display uppercase tracking-widest text-xs py-1 px-3 rounded-bl-lg font-bold z-10">
+                                    Gratis Hoy</div>
+                                <div
+                                    class="mx-auto w-full max-w-[200px] aspect-[4/5] mb-6 overflow-hidden rounded-lg gold-border shadow-gold-glow relative">
+                                    <img src="assets/regenesis_metabolica.jpg" alt="Regénesis Metabólica"
+                                        class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <h3 class="font-display text-2xl uppercase text-white mb-2">Regénesis Metabólica</h3>
+                                <p class="text-zinc-400 font-sans text-sm mb-6">El Reto táctico de 30 días para
+                                    reconstruir tu metabolismo desde cero, paso a paso, sin fallos.</p>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-zinc-500 line-through text-sm font-semibold">Valor $11.90</span>
+                                    <span
+                                        class="text-green-400 font-bold uppercase tracking-widest text-sm ml-auto">Gratis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Urgency & Checkout Section -->
+                    <section id="checkout"
+                        class="relative py-24 px-4 bg-zinc-950 border-t border-renacerGold/20 overflow-hidden">
+                        <!-- Background effects -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-renacerGold/10 via-zinc-950 to-zinc-950 pointer-events-none">
+                        </div>
+
+                        <div class="max-w-4xl mx-auto relative z-10 text-center gs-reveal">
+                            <!-- Value Stack -->
+                            <div
+                                class="inline-block border border-zinc-800 bg-black/50 backdrop-blur-sm rounded-2xl p-8 mb-12 shadow-2xl relative">
+                                <!-- Timer Badge over container -->
+                                <div
+                                    class="absolute -top-6 left-1/2 -translate-x-1/2 bg-red-600 text-white font-display text-lg px-6 py-2 rounded-full uppercase tracking-widest shadow-[0_0_20px_rgba(220,38,38,0.5)] flex items-center gap-2 border border-red-400 font-bold whitespace-nowrap">
+                                    <i data-lucide="timer" class="w-5 h-5 animate-pulse"></i>
+                                    <span id="countdown-timer">15:00</span>
+                                </div>
+
+                                <h3
+                                    class="font-display text-2xl uppercase text-white mb-6 border-b border-zinc-800 pb-4 pt-4">
+                                    Resumen de Tu Arsenal Clínico</h3>
+
+                                <div class="grid md:grid-cols-2 gap-8 items-center text-left mb-8 max-w-3xl mx-auto">
+                                    <div
+                                        class="mx-auto w-full max-w-[250px] aspect-[4/5] overflow-hidden rounded-xl gold-border shadow-gold-glow group cursor-pointer">
+                                        <img src="assets/6_pasos.jpg" alt="Protocolo 6 Pasos"
+                                            class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    </div>
+                                    <ul class="space-y-4 font-sans text-zinc-300">
+                                        <li class="flex items-center justify-between border-b border-zinc-900 pb-3">
+                                            <span class="flex items-center gap-3"><i data-lucide="check-circle-2"
+                                                    class="w-5 h-5 text-renacerGold"></i> Protocolo 6 Pasos</span>
+                                            <span class="text-zinc-500 line-through text-sm">$60.00</span>
+                                        </li>
+                                        <li class="flex items-center justify-between border-b border-zinc-900 pb-3">
+                                            <span class="flex items-center gap-3"><i data-lucide="check-circle-2"
+                                                    class="w-5 h-5 text-renacerGold"></i> Bono 1: Adiós a la
+                                                Diabetes</span>
+                                            <span class="text-zinc-500 line-through text-sm">$9.90</span>
+                                        </li>
+                                        <li class="flex items-center justify-between border-b border-zinc-900 pb-3">
+                                            <span class="flex items-center gap-3"><i data-lucide="check-circle-2"
+                                                    class="w-5 h-5 text-renacerGold"></i> Bono 2: Sanación
+                                                Metabólica</span>
+                                            <span class="text-zinc-500 line-through text-sm">$11.90</span>
+                                        </li>
+                                        <li class="flex items-center justify-between pb-2">
+                                            <span class="flex items-center gap-3"><i data-lucide="check-circle-2"
+                                                    class="w-5 h-5 text-renacerGold"></i> Bono 3: Regénesis
+                                                Metabólica</span>
+                                            <span class="text-zinc-500 line-through text-sm">$11.90</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="border-t border-zinc-800 pt-6 flex flex-col items-center">
+                                    <span
+                                        class="text-zinc-500 uppercase tracking-widest text-sm font-semibold mb-2">Valor
+                                        Real Total: <span
+                                            class="line-through text-red-500 font-bold ml-1">$90.00</span></span>
+                                    <div class="text-6xl font-display font-bold text-white mb-2">Sólo Hoy <span
+                                            class="text-green-500">$27</span></div>
+                                    <p class="text-zinc-400 text-sm font-sans mb-8">Único pago de por vida. Acceso
+                                        inmediato.</p>
+
+                                    <!-- Final CTA Button -->
+                                    <a href="https://pay.hotmart.com/S104737116Y?checkoutMode=10"
+                                        class="magnetic-btn w-full px-10 py-6 bg-green-600 hover:bg-green-500 text-white font-display uppercase tracking-widest text-xl md:text-2xl font-bold rounded-xl shadow-[0_0_40px_rgba(34,197,94,0.4)] border border-green-400/50 flex flex-col items-center group relative z-20">
+                                        <span class="flex items-center justify-center gap-2 mb-1">
+                                            <i data-lucide="zap" class="w-6 h-6 animate-pulse"></i>
+                                            SÍ, QUIERO SANAR MI CUERPO
+                                        </span>
+                                    </a>
+
+                                    <!-- Trust Badges -->
+                                    <div class="flex items-center justify-center gap-6 mt-8 opacity-60">
+                                        <div class="font-display font-bold text-zinc-500 tracking-widest text-xl">
+                                            HOTMART</div>
+                                        <div class="h-6 w-px bg-zinc-700"></div>
+                                        <div class="flex items-center gap-2 text-xs font-sans text-zinc-400">
+                                            <i data-lucide="shield-check" class="w-4 h-4"></i> Garantía 7 Días
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-zinc-500 font-sans text-sm max-w-xl mx-auto">
+                                Al hacer clic irás al formulario de pago seguro de Hotmart. Tus datos están 100%
+                                protegidos y cifrados en nuestra plataforma.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Footer -->
+                    <footer class="bg-black py-8 border-t border-zinc-900 text-center">
+                        <p class="text-zinc-600 font-sans text-xs max-w-2xl mx-auto px-4 leading-relaxed">
+                            Este sitio no es parte del sitio web de Facebook o Facebook Inc. Adicionalmente, este sitio
+                            NO está respaldado por Facebook de ninguna manera. FACEBOOK es una marca comercial de
+                            FACEBOOK, Inc.
+                            <br><br>
+                            Renacer © 2026. Todos los derechos reservados.<br>
+                            Consulta siempre con un especialista médico antes de iniciar cualquier protocolo de salud.
+                        </p>
+                    </footer>
+    </main>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Main Script -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Wait for DOM
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // 1. General Reveal Fade Up (Hero and Titles)
+            gsap.utils.toArray('.gs-reveal').forEach(function (elem) {
+                gsap.fromTo(elem,
+                    { y: 50, autoAlpha: 0 },
+                    {
+                        duration: 1.2,
+                        y: 0,
+                        autoAlpha: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 85%",
+                        }
+                    }
+                );
+            });
+
+            // 2. Delay Reveal (Hero Video)
+            gsap.utils.toArray('.gs-reveal-delay-1').forEach(function (elem) {
+                gsap.fromTo(elem,
+                    { y: 50, autoAlpha: 0 },
+                    {
+                        duration: 1.2,
+                        y: 0,
+                        autoAlpha: 1,
+                        ease: "power3.out",
+                        delay: 0.3,
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 85%",
+                        }
+                    }
+                );
+            });
+
+            // 3. CTA Buttons reveal under video or scroll
+            gsap.utils.toArray('.gs-reveal-delay-2').forEach(function (elem) {
+                gsap.fromTo(elem,
+                    { y: 50, autoAlpha: 0 },
+                    {
+                        duration: 1.2,
+                        y: 0,
+                        autoAlpha: 1,
+                        ease: "power3.out",
+                        delay: 0.6,
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 90%",
+                        }
+                    }
+                );
+            });
+
+            // 4. Slide Right (Authority Text)
+            gsap.utils.toArray('.gs-reveal-left').forEach(function (elem) {
+                gsap.fromTo(elem,
+                    { x: -50, autoAlpha: 0 },
+                    {
+                        duration: 1.2,
+                        x: 0,
+                        autoAlpha: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 80%",
+                        }
+                    }
+                );
+            });
+
+            // 5. Slide Left (Authority Visual)
+            gsap.utils.toArray('.gs-reveal-right').forEach(function (elem) {
+                gsap.fromTo(elem,
+                    { x: 50, autoAlpha: 0 },
+                    {
+                        duration: 1.2,
+                        x: 0,
+                        autoAlpha: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 80%",
+                        }
+                    }
+                );
+            });
+
+            // 6. Staggered Cards (Bonuses)
+            gsap.fromTo('.gs-reveal-up-1',
+                { y: 50, autoAlpha: 0 },
+                { duration: 1, y: 0, autoAlpha: 1, ease: 'power3.out', scrollTrigger: { trigger: '#bonuses', start: 'top 70%' } }
+            );
+            gsap.fromTo('.gs-reveal-up-2',
+                { y: 50, autoAlpha: 0 },
+                { duration: 1, y: 0, autoAlpha: 1, ease: 'power3.out', delay: 0.2, scrollTrigger: { trigger: '#bonuses', start: 'top 70%' } }
+            );
+            gsap.fromTo('.gs-reveal-up-3',
+                { y: 50, autoAlpha: 0 },
+                { duration: 1, y: 0, autoAlpha: 1, ease: 'power3.out', delay: 0.4, scrollTrigger: { trigger: '#bonuses', start: 'top 70%' } }
+            );
+
+            // 7. Countdown Logic (15:00)
+            const timers = document.querySelectorAll('#countdown-timer');
+            if (timers.length > 0) {
+                let timeInSeconds = 15 * 60; // 15 mins
+
+                setInterval(() => {
+                    if (timeInSeconds <= 0) {
+                        timeInSeconds = 15 * 60; // reset
+                    }
+                    timeInSeconds--;
+                    const m = Math.floor(timeInSeconds / 60);
+                    const s = timeInSeconds % 60;
+                    const format = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                    timers.forEach(t => t.textContent = format);
+                }, 1000);
+            }
+
+            console.log("✅ Protocolo Renacer - GSAP Loaded");
+        });
+    </script>
+</body>
+
+</html>
